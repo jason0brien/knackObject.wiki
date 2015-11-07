@@ -1,18 +1,15 @@
 Knack is great! (props to http://knackhq.com)
 
-I want a fully relational javascript object for any record available to the knackAPI
-
 ##What does KnackObject.js do?
 
-It is a small javascript that queries the Knack API and combines "field" and "record" queries recursively for a specific record in a knack database.
-It allows the easy retrieval of those combined queries & a simple HTML templator to display the data all "web 5.6" style.
-
-...A primer about the Knack API:
-There are 2 types of GET calls to the Knack API: getting the "fields" (labels) of a database, or getting the "records" (data) from a database.  When you get a record, there can be a "connections" (relational) fields that link to information in another database. Each connection has to be queried to get the related field and record data.  KnackObject.js takes all the fuss out of out this kerfuffle.
+It is a small javascript function that queries the Knack API for a record in a database. It combines "field" and "record" data into a single object and recursively follows and queries any relational "connections".  
+Also included is a simple HTML templater.
 
 ##How does KnackObject work?
 
-Example time!
+###Example time!
+
+####Example 1
 Create a Knack app and define 2 databases. The first database could be called "My Information", 
 and each record in it should have "First Name" and a "Last Name" short-text field, as well as a special Knack "address" field labeled... "Address".
 Create another database called "My Data" which is referenced in Knack as "object_2".
@@ -24,9 +21,7 @@ Fill in some data for both databases...
 @todo: show how to get the id of a specific record in a knack database
 
 Now we're ready, summon the API!
-
-```example javascript
-
+```javascript
 //create a new KnackObject using your KnackAPI credentials
 //@todo: link to how to find your KnackAPI credentials
 
@@ -56,7 +51,7 @@ example1 = [
     type: "connection",
     connection : [
     {
-      id: "56177540bd9145477fe84be8",
+      id: "`123456780145477fe84be8",
       identifier: "My Name",
       records: [
         {
@@ -91,10 +86,11 @@ example1 = [
   }
 ]
 */
+```
 
-##Lets Get Filthy
+####A Filthy Example
 
-```example javascript
+```javascript
 
     // Example 2: autorun KnackObject.render when knack app renders 'view_1'
 
@@ -107,7 +103,5 @@ example1 = [
         renderNow : true
     } );
 ```
-
-##Super Filthy
 
 
